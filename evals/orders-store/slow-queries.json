@@ -1,0 +1,865 @@
+{
+ "at": "2026-12-11T22:34:24Z",
+ "rows": [
+  {
+   "id": 4177,
+   "at": "2026-12-11T22:34:22Z",
+   "shard": "s4",
+   "role": "replica",
+   "seconds": 2.4,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_37877,m_75006,m_77715,\u2026 283 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4176,
+   "at": "2026-12-11T22:34:22Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 12.64,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_34876,m_96029,m_97851,\u2026 216 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4175,
+   "at": "2026-12-11T22:34:19Z",
+   "shard": "s0",
+   "role": "primary",
+   "seconds": 2.01,
+   "client": "refunds-worker",
+   "action": "claim_pending_refunds",
+   "statement": "SELECT r.refund_id, r.amount, o.order_id, o.currency\nFROM refunds r\nJOIN orders o ON o.order_id = r.order_id\nWHERE r.state = 'pending'\nORDER BY r.created_at\nLIMIT 100\nFOR UPDATE OF r SKIP LOCKED",
+   "params": []
+  },
+  {
+   "id": 4174,
+   "at": "2026-12-11T22:34:08Z",
+   "shard": "s2",
+   "role": "replica",
+   "seconds": 2.79,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_62180,m_68099,m_86796,\u2026 312 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4173,
+   "at": "2026-12-11T22:34:08Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 8.86,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_70740,m_94816,m_98919,\u2026 204 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4172,
+   "at": "2026-12-11T22:33:55Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 10.59,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_12706,m_28792,m_55970,\u2026 386 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4171,
+   "at": "2026-12-11T22:33:54Z",
+   "shard": "s2",
+   "role": "replica",
+   "seconds": 1.02,
+   "client": "checkout-api",
+   "action": "load_order_items",
+   "statement": "SELECT *\nFROM order_items\nWHERE order_id = ANY($1)",
+   "params": [
+    "{ord_b52dznw8wxnr,ord_rzvfzz92p91g,ord_8dsdm9f4pd7q,\u2026 58 ids}"
+   ]
+  },
+  {
+   "id": 4170,
+   "at": "2026-12-11T22:33:40Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 10.63,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_32556,m_44641,m_66723,\u2026 329 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4169,
+   "at": "2026-12-11T22:33:34Z",
+   "shard": "s4",
+   "role": "primary",
+   "seconds": 1.95,
+   "client": "refunds-worker",
+   "action": "claim_pending_refunds",
+   "statement": "SELECT r.refund_id, r.amount, o.order_id, o.currency\nFROM refunds r\nJOIN orders o ON o.order_id = r.order_id\nWHERE r.state = 'pending'\nORDER BY r.created_at\nLIMIT 100\nFOR UPDATE OF r SKIP LOCKED",
+   "params": []
+  },
+  {
+   "id": 4168,
+   "at": "2026-12-11T22:33:28Z",
+   "shard": "s0",
+   "role": "replica",
+   "seconds": 1.95,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_29885,m_84964,m_96332,\u2026 232 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4167,
+   "at": "2026-12-11T22:33:28Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 13.58,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_29502,m_31609,m_78392,\u2026 296 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4166,
+   "at": "2026-12-11T22:33:13Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 8.97,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_13257,m_50960,m_87596,\u2026 277 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4165,
+   "at": "2026-12-11T22:33:04Z",
+   "shard": "s1",
+   "role": "replica",
+   "seconds": 1.06,
+   "client": "checkout-api",
+   "action": "load_order_items",
+   "statement": "SELECT *\nFROM order_items\nWHERE order_id = ANY($1)",
+   "params": [
+    "{ord_0vn1vrveydn4,ord_66ew16b4svcc,ord_esjf96thwbpn,\u2026 30 ids}"
+   ]
+  },
+  {
+   "id": 4164,
+   "at": "2026-12-11T22:32:59Z",
+   "shard": "s4",
+   "role": "replica",
+   "seconds": 1.39,
+   "client": "checkout-api",
+   "action": "load_order_items",
+   "statement": "SELECT *\nFROM order_items\nWHERE order_id = ANY($1)",
+   "params": [
+    "{ord_m3yyekrfc87g,ord_te1307qqxcs6,ord_725nd1ze0w1p,\u2026 88 ids}"
+   ]
+  },
+  {
+   "id": 4163,
+   "at": "2026-12-11T22:31:59Z",
+   "shard": "s6",
+   "role": "primary",
+   "seconds": 1.31,
+   "client": "refunds-worker",
+   "action": "claim_pending_refunds",
+   "statement": "SELECT r.refund_id, r.amount, o.order_id, o.currency\nFROM refunds r\nJOIN orders o ON o.order_id = r.order_id\nWHERE r.state = 'pending'\nORDER BY r.created_at\nLIMIT 100\nFOR UPDATE OF r SKIP LOCKED",
+   "params": []
+  },
+  {
+   "id": 4162,
+   "at": "2026-12-11T22:31:44Z",
+   "shard": "s4",
+   "role": "primary",
+   "seconds": 1.95,
+   "client": "checkout-api",
+   "action": "set_order_status",
+   "statement": "UPDATE orders\nSET status = $1, updated_at = now()\nWHERE order_id = $2",
+   "params": [
+    "fulfilled",
+    "ord_98exqc11effw"
+   ]
+  },
+  {
+   "id": 4161,
+   "at": "2026-12-11T22:31:14Z",
+   "shard": "s6",
+   "role": "replica",
+   "seconds": 1.51,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_51487,m_66680,m_78216,\u2026 285 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4160,
+   "at": "2026-12-11T22:31:14Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 9.44,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_10166,m_57802,m_69956,\u2026 395 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4159,
+   "at": "2026-12-11T22:31:02Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 7.48,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_31052,m_76788,m_83607,\u2026 197 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4158,
+   "at": "2026-12-11T22:30:59Z",
+   "shard": "s6",
+   "role": "replica",
+   "seconds": 2.43,
+   "client": "support-tools",
+   "action": "find_orders_by_email",
+   "statement": "SELECT *\nFROM orders\nWHERE lower(email) = $1\nORDER BY created_at DESC\nLIMIT 50",
+   "params": [
+    "sam.80@example.com"
+   ]
+  },
+  {
+   "id": 4157,
+   "at": "2026-12-11T22:30:52Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 8.28,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_24917,m_32088,m_56182,\u2026 433 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4156,
+   "at": "2026-12-11T22:30:42Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 7.69,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_44323,m_58736,m_86303,\u2026 405 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4155,
+   "at": "2026-12-11T22:30:34Z",
+   "shard": "s6",
+   "role": "replica",
+   "seconds": 1.55,
+   "client": "support-tools",
+   "action": "find_orders_by_email",
+   "statement": "SELECT *\nFROM orders\nWHERE lower(email) = $1\nORDER BY created_at DESC\nLIMIT 50",
+   "params": [
+    "ana.84@example.com"
+   ]
+  },
+  {
+   "id": 4154,
+   "at": "2026-12-11T22:30:32Z",
+   "shard": "s7",
+   "role": "replica",
+   "seconds": 2.6,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_14435,m_23558,m_90881,\u2026 367 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4153,
+   "at": "2026-12-11T22:30:32Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 12.51,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_57418,m_84023,m_91842,\u2026 215 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4152,
+   "at": "2026-12-11T22:30:16Z",
+   "shard": "s1",
+   "role": "replica",
+   "seconds": 3.41,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_16415,m_76637,m_96844,\u2026 441 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4151,
+   "at": "2026-12-11T22:30:16Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 7.02,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_23093,m_26561,m_88417,\u2026 313 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4150,
+   "at": "2026-12-11T22:30:04Z",
+   "shard": "s1",
+   "role": "replica",
+   "seconds": 2.25,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_66132,m_68731,m_98882,\u2026 203 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4149,
+   "at": "2026-12-11T22:30:04Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 10.28,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_14337,m_22719,m_52636,\u2026 420 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4148,
+   "at": "2026-12-11T22:29:52Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 13.09,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_19544,m_24811,m_27805,\u2026 288 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4147,
+   "at": "2026-12-11T22:29:39Z",
+   "shard": "s0",
+   "role": "primary",
+   "seconds": 2.02,
+   "client": "refunds-worker",
+   "action": "claim_pending_refunds",
+   "statement": "SELECT r.refund_id, r.amount, o.order_id, o.currency\nFROM refunds r\nJOIN orders o ON o.order_id = r.order_id\nWHERE r.state = 'pending'\nORDER BY r.created_at\nLIMIT 100\nFOR UPDATE OF r SKIP LOCKED",
+   "params": []
+  },
+  {
+   "id": 4146,
+   "at": "2026-12-11T22:29:34Z",
+   "shard": "s7",
+   "role": "replica",
+   "seconds": 1.44,
+   "client": "checkout-api",
+   "action": "load_order_items",
+   "statement": "SELECT *\nFROM order_items\nWHERE order_id = ANY($1)",
+   "params": [
+    "{ord_qc5rb22p8x2f,ord_aw0rkcxd6kc5,ord_kyeqbx1dn45d,\u2026 58 ids}"
+   ]
+  },
+  {
+   "id": 4145,
+   "at": "2026-12-11T22:28:19Z",
+   "shard": "s4",
+   "role": "replica",
+   "seconds": 1.23,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_24882,m_30488,m_45253,\u2026 242 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4144,
+   "at": "2026-12-11T22:28:19Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 35.25,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_15862,m_38050,m_39486,\u2026 438 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4143,
+   "at": "2026-12-11T22:28:01Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 11.52,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_11335,m_57556,m_77284,\u2026 262 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4142,
+   "at": "2026-12-11T22:27:44Z",
+   "shard": "s7",
+   "role": "replica",
+   "seconds": 1.98,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_74139,m_74262,m_94522,\u2026 435 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4141,
+   "at": "2026-12-11T22:27:44Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 35.86,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_28612,m_63427,m_99130,\u2026 256 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4140,
+   "at": "2026-12-11T22:27:28Z",
+   "shard": "s4",
+   "role": "replica",
+   "seconds": 3.43,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_20669,m_46285,m_96321,\u2026 239 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4139,
+   "at": "2026-12-11T22:27:28Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 13.55,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_51911,m_54748,m_70214,\u2026 302 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4138,
+   "at": "2026-12-11T22:27:12Z",
+   "shard": "s2",
+   "role": "replica",
+   "seconds": 2.2,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_13598,m_18072,m_37771,\u2026 190 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4137,
+   "at": "2026-12-11T22:27:12Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 13.46,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_42860,m_54102,m_55483,\u2026 293 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4136,
+   "at": "2026-12-11T22:26:59Z",
+   "shard": "s1",
+   "role": "replica",
+   "seconds": 1.24,
+   "client": "checkout-api",
+   "action": "load_order_items",
+   "statement": "SELECT *\nFROM order_items\nWHERE order_id = ANY($1)",
+   "params": [
+    "{ord_fc02hky8gvmp,ord_e0fay2q2baa4,ord_4h2qc12qk44y,\u2026 24 ids}"
+   ]
+  },
+  {
+   "id": 4135,
+   "at": "2026-12-11T22:26:57Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 12.98,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_12613,m_30606,m_80854,\u2026 315 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4134,
+   "at": "2026-12-11T22:25:54Z",
+   "shard": "s4",
+   "role": "primary",
+   "seconds": 1.37,
+   "client": "refunds-worker",
+   "action": "claim_pending_refunds",
+   "statement": "SELECT r.refund_id, r.amount, o.order_id, o.currency\nFROM refunds r\nJOIN orders o ON o.order_id = r.order_id\nWHERE r.state = 'pending'\nORDER BY r.created_at\nLIMIT 100\nFOR UPDATE OF r SKIP LOCKED",
+   "params": []
+  },
+  {
+   "id": 4133,
+   "at": "2026-12-11T22:25:04Z",
+   "shard": "s7",
+   "role": "replica",
+   "seconds": 1.32,
+   "client": "support-tools",
+   "action": "find_orders_by_email",
+   "statement": "SELECT *\nFROM orders\nWHERE lower(email) = $1\nORDER BY created_at DESC\nLIMIT 50",
+   "params": [
+    "li.44@example.com"
+   ]
+  },
+  {
+   "id": 4132,
+   "at": "2026-12-11T22:24:49Z",
+   "shard": "s7",
+   "role": "primary",
+   "seconds": 1.23,
+   "client": "order-events",
+   "action": "record_order_event",
+   "statement": "INSERT INTO order_events (order_id, kind, payload, created_at)\nVALUES ($1, $2, $3, $4)\nON CONFLICT (order_id, kind, created_at) DO NOTHING",
+   "params": [
+    "ord_1x9ske8q8gg2",
+    "order.shipped",
+    "{\u2026}",
+    "now()"
+   ]
+  },
+  {
+   "id": 4131,
+   "at": "2026-12-11T22:24:49Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 5.0,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_46806,m_64495,m_99875,\u2026 293 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4130,
+   "at": "2026-12-11T22:24:44Z",
+   "shard": "s6",
+   "role": "replica",
+   "seconds": 2.01,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_18288,m_24569,m_72849,\u2026 278 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4129,
+   "at": "2026-12-11T22:24:44Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 9.64,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_21770,m_21818,m_39346,\u2026 445 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4128,
+   "at": "2026-12-11T22:24:31Z",
+   "shard": "s2",
+   "role": "replica",
+   "seconds": 1.74,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_21972,m_56188,m_57490,\u2026 201 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4127,
+   "at": "2026-12-11T22:24:31Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 11.62,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_16871,m_55312,m_62156,\u2026 365 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4126,
+   "at": "2026-12-11T22:24:17Z",
+   "shard": "s1",
+   "role": "replica",
+   "seconds": 3.44,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_10673,m_97517,m_99658,\u2026 199 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4125,
+   "at": "2026-12-11T22:24:17Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 8.4,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_77817,m_81899,m_85334,\u2026 192 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4124,
+   "at": "2026-12-11T22:24:07Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 8.52,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_14282,m_19310,m_51682,\u2026 252 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4123,
+   "at": "2026-12-11T22:23:59Z",
+   "shard": "s3",
+   "role": "replica",
+   "seconds": 1.21,
+   "client": "support-tools",
+   "action": "find_orders_by_email",
+   "statement": "SELECT *\nFROM orders\nWHERE lower(email) = $1\nORDER BY created_at DESC\nLIMIT 50",
+   "params": [
+    "sam.19@example.com"
+   ]
+  },
+  {
+   "id": 4122,
+   "at": "2026-12-11T22:23:56Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 7.15,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_18983,m_35563,m_54675,\u2026 309 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4121,
+   "at": "2026-12-11T22:23:45Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 6.47,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_23150,m_54083,m_67179,\u2026 324 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4120,
+   "at": "2026-12-11T22:23:39Z",
+   "shard": "s6",
+   "role": "replica",
+   "seconds": 2.08,
+   "client": "support-tools",
+   "action": "find_orders_by_email",
+   "statement": "SELECT *\nFROM orders\nWHERE lower(email) = $1\nORDER BY created_at DESC\nLIMIT 50",
+   "params": [
+    "li.25@example.com"
+   ]
+  },
+  {
+   "id": 4119,
+   "at": "2026-12-11T22:23:36Z",
+   "shard": "s7",
+   "role": "replica",
+   "seconds": 2.92,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_10720,m_39024,m_92662,\u2026 304 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  },
+  {
+   "id": 4118,
+   "at": "2026-12-11T22:23:36Z",
+   "shard": "s5",
+   "role": "replica",
+   "seconds": 11.71,
+   "client": "reports",
+   "action": "revenue_rollup",
+   "statement": "SELECT o.region,\n       sum(oi.amount) AS revenue,\n       count(DISTINCT o.order_id) AS orders\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nWHERE o.merchant_id = ANY($1)\n  AND o.created_at >= $2\n  AND o.created_at < $3\nGROUP BY o.region\nORDER BY revenue DESC",
+   "params": [
+    "{m_10615,m_48693,m_99726,\u2026 271 ids}",
+    "2026-12-10 00:00:00+00",
+    "2026-12-11 00:00:00+00"
+   ]
+  }
+ ]
+}
