@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent-built interfaces</title>
+<meta name="description" content="Nine projects where the user's own agent builds the interface, with links to explore each one and how they compare with Leaf.">
+<link rel="stylesheet" href="/page/styles.css">
+</head>
+<body>
+<main>
+
+<svg class="icon-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-agent" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-agent" d="M0 0L8 4L0 8z"/></marker>
+    <marker id="m-user" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-user" d="M0 0L8 4L0 8z"/></marker>
+    <marker id="m-plain" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-plain" d="M0 0L8 4L0 8z"/></marker>
+
+    <symbol id="i-html" viewBox="0 0 72 44">
+      <rect class="pg" x="14" y="3" width="44" height="38" rx="3"/>
+      <circle class="b-agent" cx="27" cy="15" r="7"/>
+      <rect class="f-line" x="39" y="10" width="14" height="3" rx="1.5"/><rect class="f-line" x="39" y="16" width="9" height="3" rx="1.5"/>
+      <path class="s-agent" d="M19 35l8-7 6 4 9-8 11 5"/>
+    </symbol>
+    <symbol id="i-blocks" viewBox="0 0 72 44">
+      <rect class="pg" x="14" y="3" width="44" height="38" rx="3"/>
+      <rect class="b-agent" x="19" y="8" width="34" height="7" rx="1.5"/><rect class="b-agent" x="19" y="18.5" width="34" height="7" rx="1.5"/><rect class="b-agent" x="19" y="29" width="34" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="i-spot" viewBox="0 0 72 44">
+      <rect class="pg" x="14" y="3" width="44" height="38" rx="3"/>
+      <rect class="f-line" x="20" y="10" width="30" height="3" rx="1.5"/><rect class="f-line" x="20" y="18" width="32" height="3" rx="1.5"/><rect class="f-line" x="20" y="26" width="26" height="3" rx="1.5"/><rect class="f-line" x="20" y="34" width="30" height="3" rx="1.5"/>
+      <rect class="b-user" x="30" y="15.5" width="17" height="8" rx="2"/>
+      <path class="f-user" d="M49 7h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-9l-5 4z"/>
+    </symbol>
+    <symbol id="i-whole" viewBox="0 0 72 44">
+      <rect class="pg" x="6" y="3" width="40" height="38" rx="3"/>
+      <rect class="f-line" x="12" y="10" width="26" height="3" rx="1.5"/><rect class="f-line" x="12" y="18" width="28" height="3" rx="1.5"/><rect class="f-line" x="12" y="26" width="22" height="3" rx="1.5"/><rect class="f-line" x="12" y="34" width="26" height="3" rx="1.5"/>
+      <path class="f-user" d="M52 14h13a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H56l-8 5 4-8z"/>
+    </symbol>
+    <symbol id="i-pick" viewBox="0 0 72 44">
+      <rect class="pg" x="5" y="7" width="18" height="30" rx="3"/><rect class="pg" x="27" y="7" width="18" height="30" rx="3"/><rect class="pg" x="49" y="7" width="18" height="30" rx="3"/>
+      <rect class="b-agent" x="9" y="12" width="10" height="9" rx="1.5"/><circle class="b-agent" cx="36" cy="16.5" r="5"/><path class="b-agent" d="M53 21l5-9 5 9z"/>
+      <rect class="s-user" x="27" y="7" width="18" height="30" rx="3"/><circle class="f-user" cx="36" cy="30" r="3.5"/>
+      <circle class="s-plain" cx="14" cy="30" r="3"/><circle class="s-plain" cx="58" cy="30" r="3"/>
+    </symbol>
+    <symbol id="i-reach" viewBox="0 0 72 44">
+      <rect class="pg" x="4" y="7" width="23" height="30" rx="3"/><circle class="f-user" cx="15.5" cy="22" r="4"/>
+      <path class="s-user" d="M30 22h14" marker-end="url(#m-user)"/>
+      <rect class="f-ink" x="48" y="12" width="21" height="20" rx="4"/><path class="s-paper" d="M53 18l4 4-4 4M60 26h4"/>
+    </symbol>
+    <symbol id="i-fetch" viewBox="0 0 72 44">
+      <rect class="pg" x="4" y="7" width="23" height="30" rx="3"/><circle class="f-user" cx="15.5" cy="22" r="4"/>
+      <path class="s-agent dash" d="M46 22H32" marker-end="url(#m-agent)"/>
+      <rect class="f-ink" x="48" y="12" width="21" height="20" rx="4"/><path class="s-paper" d="M53 18l4 4-4 4M60 26h4"/>
+    </symbol>
+    <symbol id="i-kept" viewBox="0 0 72 44">
+      <rect class="pg" x="3" y="7" width="24" height="30" rx="3"/><rect class="b-agent" x="7" y="11" width="16" height="6" rx="1.5"/><circle class="f-user" cx="15" cy="27" r="4"/>
+      <path class="s-plain" d="M31 22h8" marker-end="url(#m-plain)"/>
+      <rect class="pg" x="45" y="7" width="24" height="30" rx="3"/><circle class="b-agent" cx="52" cy="14.5" r="4"/><rect class="b-agent" x="59" y="11" width="6" height="7" rx="1.5"/><circle class="f-user" cx="57" cy="27" r="4"/>
+    </symbol>
+    <symbol id="i-values" viewBox="0 0 72 44">
+      <rect class="pg" x="3" y="7" width="24" height="30" rx="3"/><rect class="b-agent" x="7" y="11" width="16" height="8" rx="1.5"/><path class="s-user" d="M7 28h16"/><circle class="f-user" cx="18" cy="28" r="3.2"/>
+      <path class="s-plain" d="M31 22h8" marker-end="url(#m-plain)"/>
+      <rect class="pg" x="45" y="7" width="24" height="30" rx="3"/><circle class="b-agent" cx="57" cy="15" r="4.5"/><path class="s-user" d="M49 28h16"/><circle class="f-user" cx="60" cy="28" r="3.2"/>
+    </symbol>
+    <symbol id="i-detached" viewBox="0 0 72 44">
+      <rect class="pg" x="3" y="7" width="22" height="30" rx="3"/><rect class="b-agent" x="7" y="11" width="14" height="6" rx="1.5"/><circle class="f-user" cx="14" cy="27" r="4"/>
+      <path class="s-plain" d="M28 22h6" marker-end="url(#m-plain)"/>
+      <rect class="pg" x="39" y="7" width="20" height="30" rx="3"/><rect class="b-agent" x="43" y="11" width="12" height="6" rx="1.5"/><circle class="s-user dash" cx="49" cy="27" r="4"/><circle class="f-user" cx="66" cy="27" r="4"/>
+    </symbol>
+    <symbol id="i-new" viewBox="0 0 72 44">
+      <rect class="pg" x="5" y="7" width="24" height="30" rx="3"/><rect class="b-agent" x="9" y="11" width="16" height="6" rx="1.5"/><circle class="f-user" cx="17" cy="27" r="4"/>
+      <path class="s-plain" d="M36 4v36"/>
+      <rect class="pg" x="43" y="7" width="24" height="30" rx="3"/><circle class="b-agent" cx="55" cy="18" r="6"/><rect class="b-agent" x="47" y="28" width="16" height="5" rx="1.5"/>
+    </symbol>
+    <symbol id="i-local" viewBox="0 0 72 44">
+      <rect class="pg" x="17" y="5" width="38" height="26" rx="3"/><rect class="b-agent" x="23" y="10" width="26" height="16" rx="2"/><path class="s-ink" d="M10 37h52"/>
+    </symbol>
+    <symbol id="i-either" viewBox="0 0 72 44">
+      <path class="pg" d="M12 29a7 7 0 0 1-1-14 11 11 0 0 1 20-3 8.5 8.5 0 0 1 2 17z"/><rect class="b-agent" x="16" y="16" width="12" height="9" rx="1.5"/>
+      <rect class="pg" x="43" y="14" width="23" height="16" rx="2"/><rect class="b-agent" x="47" y="17.5" width="15" height="9" rx="1.5"/><path class="s-ink" d="M40 34h29"/>
+    </symbol>
+    <symbol id="i-store" viewBox="0 0 72 44">
+      <rect class="pg" x="4" y="7" width="24" height="30" rx="3"/><rect class="b-agent" x="8" y="11" width="16" height="8" rx="1.5"/><circle class="f-user" cx="16" cy="28" r="4"/>
+      <path class="s-plain" d="M32 22h8" marker-end="url(#m-plain)"/>
+      <path class="b-agent" d="M46 12v20c0 2.5 5 4.5 11 4.5s11-2 11-4.5V12"/><ellipse class="b-agent" cx="57" cy="12" rx="11" ry="4.5"/><circle class="f-user" cx="57" cy="26" r="4"/>
+    </symbol>
+    <symbol id="i-follow" viewBox="0 0 72 44">
+      <rect class="pg" x="3" y="7" width="24" height="30" rx="3"/><rect class="f-line" x="7" y="13" width="14" height="3" rx="1.5"/><rect class="f-line" x="7" y="20" width="16" height="3" rx="1.5"/><rect class="f-line" x="7" y="27" width="12" height="3" rx="1.5"/><path class="f-user" d="M17 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-7l-4 3z"/>
+      <path class="s-plain" d="M32 22h7" marker-end="url(#m-plain)"/>
+      <rect class="pg" x="44" y="7" width="24" height="30" rx="3"/><rect class="f-line" x="48" y="13" width="16" height="3" rx="1.5"/><rect class="f-line" x="48" y="20" width="12" height="3" rx="1.5"/><rect class="f-line" x="48" y="27" width="14" height="3" rx="1.5"/><path class="f-user" d="M58 19h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-7l-4 3z"/>
+    </symbol>
+    <symbol id="i-paid" viewBox="0 0 72 44">
+      <rect class="pg" x="14" y="8" width="44" height="28" rx="4"/><rect class="f-ink" x="14" y="14" width="44" height="6"/><rect class="f-line" x="20" y="27" width="14" height="3" rx="1.5"/>
+    </symbol>
+    <symbol id="i-unknown" viewBox="0 0 72 44"><rect class="s-plain dash" x="14" y="4" width="44" height="36" rx="3"/></symbol>
+  </defs>
+</svg>
+
+<header id="intro">
+  <h1>Custom interfaces built by agents</h1>
+  <p class="lf-lede">In each of these nine projects the user’s own agent can build the interface. Each name opens the best place to explore it. Star counts and features are as of 18 December 2026.</p>
+</header>
+
+<section id="kinds" aria-label="The two kinds of project">
+  <article id="kind-page" class="kind">
+    <h2>A page for one piece of work</h2>
+    <p>The user answers on the page, and the agent revises it. This is Leaf’s kind.</p>
+    <svg id="fig-kind-page" class="lf-drawing" viewBox="0 0 420 176" role="img" aria-label="Three tasks, each with a different page that the agent built. Each page goes from the agent to the user, and the user’s answer goes back to the agent.">
+      <text x="64" y="13" text-anchor="middle">Task 1</text><text x="210" y="13" text-anchor="middle">Task 2</text><text x="356" y="13" text-anchor="middle">Task 3</text>
+      <g id="kind-page-1">
+        <rect class="pg" x="2" y="20" width="124" height="86" rx="5"/>
+        <rect class="f-line" x="12" y="30" width="52" height="5" rx="2.5"/>
+        <rect class="b-agent" x="14" y="72" width="14" height="24"/><rect class="b-agent" x="34" y="58" width="14" height="38"/><rect class="b-agent" x="54" y="66" width="14" height="30"/><rect class="b-agent" x="74" y="46" width="14" height="50"/><rect class="b-agent" x="94" y="62" width="14" height="34"/>
+        <path class="f-user" d="M88 26h22a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H95l-9 7 2-9z"/>
+      </g>
+      <g id="kind-page-2">
+        <rect class="pg" x="148" y="20" width="124" height="86" rx="5"/>
+        <rect class="f-line" x="158" y="30" width="70" height="5" rx="2.5"/>
+        <rect class="b-agent" x="157" y="44" width="31" height="38" rx="3"/><rect class="b-agent" x="195" y="44" width="31" height="38" rx="3"/><rect class="b-agent" x="233" y="44" width="31" height="38" rx="3"/>
+        <rect class="s-user thick" x="195" y="44" width="31" height="38" rx="3"/>
+        <circle class="s-plain" cx="172.5" cy="93" r="4"/><circle class="f-user" cx="210.5" cy="93" r="5"/><circle class="s-plain" cx="248.5" cy="93" r="4"/>
+      </g>
+      <g id="kind-page-3">
+        <rect class="pg" x="294" y="20" width="124" height="86" rx="5"/>
+        <path class="s-agent" d="M324 50h28M374 50l18 0M363 60v12"/>
+        <circle class="b-agent" cx="315" cy="50" r="10"/><rect class="b-agent" x="352" y="40" width="22" height="20" rx="3"/><circle class="b-agent" cx="399" cy="50" r="9"/>
+        <rect class="f-line" x="304" y="76" width="42" height="5" rx="2.5"/>
+        <path class="s-user thick" d="M304 94h104"/><circle class="f-user" cx="378" cy="94" r="5.5"/>
+      </g>
+      <g><path class="s-agent" d="M46 148V113" marker-end="url(#m-agent)"/><path class="s-user" d="M82 110v34" marker-end="url(#m-user)"/>
+      <path class="s-agent" d="M192 148V113" marker-end="url(#m-agent)"/><path class="s-user" d="M228 110v34" marker-end="url(#m-user)"/>
+      <path class="s-agent" d="M338 148V113" marker-end="url(#m-agent)"/><path class="s-user" d="M374 110v34" marker-end="url(#m-user)"/>
+      <text x="40" y="133" text-anchor="end">builds</text><text x="89" y="133">answer</text></g>
+      <rect class="f-ink" x="2" y="149" width="416" height="25" rx="5"/><text class="on-ink" x="210" y="166" text-anchor="middle">the user’s agent</text>
+    </svg>
+    <p class="names"><a href="https://open-artifacts.ai">Open Artifacts</a> <a href="https://artideck.dev">Artideck</a> <a href="https://app.impeccable.style/docs/loop">Impeccable Loop</a> <a href="https://github.com/BuilderIO/skills/blob/main/skills/visual-plan/SKILL.md">Builder.io visual plans</a> <a href="https://github.com/PostHog/tastelab">TasteLab</a></p>
+  </article>
+  <article id="kind-app" class="kind">
+    <h2>The agent app’s own interface</h2>
+    <p>The user’s agent changes the app itself, and later sessions can reuse the change.</p>
+    <svg id="fig-kind-app" class="lf-drawing" viewBox="0 0 420 176" role="img" aria-label="Three sessions in the same app window. The sidebar, top bar and side pane that the agent built are identical in all three, and only the conversation differs.">
+      <text x="64" y="13" text-anchor="middle">Session 1</text><text x="210" y="13" text-anchor="middle">Session 2</text><text x="356" y="13" text-anchor="middle">Session 3</text>
+      <g id="kind-app-1">
+        <rect class="pg" x="2" y="20" width="124" height="86" rx="5"/>
+        <path class="b-agent" d="M7 20h114a5 5 0 0 1 5 5v9H2v-9a5 5 0 0 1 5-5z"/><path class="b-agent" d="M2 34h22v72H7a5 5 0 0 1-5-5z"/><rect class="b-agent" x="90" y="42" width="30" height="42" rx="3"/><circle class="b-agent" cx="105" cy="63" r="9"/>
+        <rect class="f-line" x="32" y="44" width="48" height="5" rx="2.5"/><rect class="f-line" x="32" y="55" width="36" height="5" rx="2.5"/><rect class="f-line" x="32" y="66" width="44" height="5" rx="2.5"/><rect class="s-plain" x="31" y="90" width="89" height="10" rx="3"/>
+      </g>
+      <g id="kind-app-2">
+        <rect class="pg" x="148" y="20" width="124" height="86" rx="5"/>
+        <path class="b-agent" d="M153 20h114a5 5 0 0 1 5 5v9H148v-9a5 5 0 0 1 5-5z"/><path class="b-agent" d="M148 34h22v72h-17a5 5 0 0 1-5-5z"/><rect class="b-agent" x="236" y="42" width="30" height="42" rx="3"/><circle class="b-agent" cx="251" cy="63" r="9"/>
+        <rect class="f-line" x="178" y="44" width="26" height="5" rx="2.5"/><rect class="f-line" x="178" y="55" width="50" height="5" rx="2.5"/><rect class="f-line" x="178" y="66" width="50" height="5" rx="2.5"/><rect class="f-line" x="178" y="77" width="20" height="5" rx="2.5"/><rect class="s-plain" x="177" y="90" width="89" height="10" rx="3"/>
+      </g>
+      <g id="kind-app-3">
+        <rect class="pg" x="294" y="20" width="124" height="86" rx="5"/>
+        <path class="b-agent" d="M299 20h114a5 5 0 0 1 5 5v9H294v-9a5 5 0 0 1 5-5z"/><path class="b-agent" d="M294 34h22v72h-17a5 5 0 0 1-5-5z"/><rect class="b-agent" x="382" y="42" width="30" height="42" rx="3"/><circle class="b-agent" cx="397" cy="63" r="9"/>
+        <rect class="f-line" x="324" y="44" width="50" height="5" rx="2.5"/><rect class="f-line" x="324" y="55" width="22" height="5" rx="2.5"/><rect class="s-plain" x="323" y="90" width="89" height="10" rx="3"/>
+      </g>
+      <path class="s-agent" d="M4 110v7h412v-7"/><path class="s-agent" d="M210 148V122" marker-end="url(#m-agent)"/><text x="220" y="138">changes the app</text>
+      <rect class="f-ink" x="2" y="149" width="416" height="25" rx="5"/><text class="on-ink" x="210" y="166" text-anchor="middle">the user’s agent</text>
+    </svg>
+    <p class="names"><a href="https://herdr.dev/gallery">herdr</a> <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/custom-frontends.md">T3 Code custom frontends</a> <a href="https://code.claude.com/docs/en/plugins/mods/gallery">Claude Code mods</a> <a href="https://paseo.sh/plugins">Paseo plugins</a></p>
+  </article>
+  <p class="key" id="colour-key"><span><i class="k-agent"></i>built by the agent</span> <span><i class="k-user"></i>the user’s answer</span></p>
+</section>
+
+<section id="pages">
+  <h2>Pages for one piece of work</h2>
+  <div class="cards pair">
+    <article id="open-artifacts" class="card-project">
+      <h3><a href="https://open-artifacts.ai">Open Artifacts</a></h3>
+      <figure id="fig-open-artifacts"><a href="/page/open-artifacts.jpg"><img src="/page/open-artifacts.jpg" width="840" height="458" alt="Open Artifacts with the agent’s terminal on the left and the slide editor on the right, where the agent is partway through an eight-slide deck with a subscriptions chart."></a></figure>
+      <div>
+        <p>Nine artifact types, such as slides, a whiteboard and a free HTML page, each in its own editor. The user can edit an artifact directly as well as comment on it. The site runs the real editors.</p>
+        <p class="meta">Created Nov 2026 · 1,707 stars · Apache-2.0</p>
+      </div>
+      <p class="links"><a href="https://github.com/openartifactsai/open-artifacts">Repository</a> <a href="https://github.com/openartifactsai/open-artifacts/blob/main/docs/integrating/wake.md">How a comment wakes the agent</a></p>
+    </article>
+    <article id="artideck" class="card-project">
+      <h3><a href="https://artideck.dev">Artideck</a></h3>
+      <figure id="fig-artideck" class="on-light"><a href="/page/artideck.webp"><img src="/page/artideck.webp" width="1600" height="727" alt="An Artideck artboard with three notification settings layouts side by side. The middle one is picked and marked Recommended, above a bar with a Submit button."></a></figure>
+      <div>
+        <p>The agent draws options side by side and recommends one, and the user picks. This is the closest match to Leaf’s options. A verify format, which Leaf has no counterpart for, shows the approved design and the built page side by side for Pass or Reject.</p>
+        <p class="meta">Created Oct 2026 · 1,274 stars · proprietary CLI</p>
+      </div>
+      <p class="links"><a href="https://github.com/Innei/artideck">Repository</a> <a href="https://artideck.dev/formats/artboard">Artboard format</a> <a href="https://artideck.dev/formats/verify">Verify format</a></p>
+    </article>
+  </div>
+  <div class="cards triple">
+    <article id="impeccable-loop" class="card-project">
+      <h3><a href="https://app.impeccable.style/docs/loop">Impeccable Loop</a></h3>
+      <figure id="fig-impeccable-loop"><a href="/page/impeccable-loop.webp"><img src="/page/impeccable-loop.webp" width="848" height="422" alt="A Loop card titled Pick one: Billing seats and invoice layout, with three wireframe layouts labelled A, B and C."></a></figure>
+      <div>
+        <p>Mostly one card per question, such as choose, rate or compare before and after, sent to a Mac app or browser. Every card in the gallery can be tried.</p>
+        <p class="meta">v0.3.1, Dec 2026 · paid plan</p>
+      </div>
+      <p class="links"><a href="https://impeccable.style">Site</a></p>
+    </article>
+    <article id="visual-plans" class="card-project">
+      <h3><a href="https://github.com/BuilderIO/skills/blob/main/skills/visual-plan/SKILL.md">Builder.io visual plans</a></h3>
+      <figure id="fig-visual-plans"><a href="/page/visual-plan.webp"><img src="/page/visual-plan.webp" width="1120" height="556" alt="A visual plan with a hand-drawn style desktop wireframe linked to two phone wireframes, and numbered comment pins on the desktop one."></a></figure>
+      <div>
+        <p>The agent’s plan as a document with diagrams, wireframes, a live prototype and open questions. Plans are hosted by default, and commenting there needs an account.</p>
+        <p class="meta">Announced Jun 2026 · 4,715 stars for all its skills · MIT</p>
+      </div>
+      <p class="links"><a href="https://github.com/BuilderIO/skills">Repository</a></p>
+    </article>
+    <article id="tastelab" class="card-project">
+      <h3><a href="https://github.com/PostHog/tastelab">TasteLab</a> <span class="by">PostHog</span></h3>
+      <figure id="fig-tastelab" class="drawn">
+        <svg class="lf-drawing" viewBox="0 0 360 180" role="img" aria-label="Drawing of a TasteLab round: three sketches, each with accept, maybe and reject buttons. The first is accepted, the second maybe and the third rejected.">
+          <rect class="pg" x="10" y="12" width="106" height="104" rx="5"/><rect class="pg" x="127" y="12" width="106" height="104" rx="5"/><rect class="pg" x="244" y="12" width="106" height="104" rx="5"/>
+          <rect class="b-agent" x="22" y="24" width="82" height="34" rx="3"/><rect class="f-line" x="22" y="70" width="70" height="6" rx="3"/><rect class="f-line" x="22" y="84" width="52" height="6" rx="3"/><rect class="b-agent" x="22" y="97" width="30" height="10" rx="3"/>
+          <circle class="b-agent" cx="157" cy="48" r="18"/><rect class="f-line" x="184" y="36" width="38" height="6" rx="3"/><rect class="f-line" x="184" y="50" width="28" height="6" rx="3"/><rect class="b-agent" x="139" y="80" width="82" height="24" rx="3"/>
+          <path class="s-agent" d="M256 92c18 0 14-52 32-52s12 34 26 34 10-22 24-22"/><rect class="f-line" x="256" y="100" width="46" height="6" rx="3"/>
+          <g class="verdicts"><rect class="b-user" x="10" y="122" width="46" height="18" rx="4"/><text class="picked" x="33" y="135" text-anchor="middle">accept</text><text x="72" y="135" text-anchor="middle">?</text><text x="97" y="135" text-anchor="middle">✕</text>
+          <text x="145" y="135" text-anchor="middle">✓</text><rect class="b-user" x="158" y="122" width="46" height="18" rx="4"/><text class="picked" x="181" y="135" text-anchor="middle">maybe</text><text x="219" y="135" text-anchor="middle">✕</text>
+          <text x="262" y="135" text-anchor="middle">✓</text><text x="284" y="135" text-anchor="middle">?</text><rect class="b-user" x="304" y="122" width="46" height="18" rx="4"/><text class="picked" x="327" y="135" text-anchor="middle">reject</text></g>
+          <rect class="f-ink" x="284" y="150" width="66" height="22" rx="5"/><text class="on-ink" x="317" y="165" text-anchor="middle">Submit</text>
+        </svg>
+        <figcaption>A drawing. The repository has no picture.</figcaption>
+      </figure>
+      <div>
+        <p>The agent sends a round of up to 12 sketches, animations, copy variants or questions, then waits until the user submits. The user can also edit copy in place.</p>
+        <p class="meta">Created Dec 2026 · 496 stars · no license file found</p>
+      </div>
+    </article>
+  </div>
+
+  <h3 id="pages-compared-heading">What these pages share with Leaf</h3>
+  <p class="how">A cell that repeats Leaf’s drawing works as Leaf does. A shaded cell differs.</p>
+  <table id="pages-compared" class="matrix">
+    <thead><tr><th scope="col"><span class="sr">Project</span></th><th scope="col">Free-form HTML</th><th scope="col">Comment on an exact spot</th><th scope="col">Pick is recorded</th><th scope="col">Answer reaches the agent by itself</th><th scope="col">Answers kept through a rewrite</th><th scope="col">Local, no account</th></tr></thead>
+    <tbody>
+      <tr id="row-leaf" class="leaf"><th scope="row">Leaf</th>
+        <td id="leaf-html" data-label="Free-form HTML"><svg role="img" aria-label="Yes"><use href="#i-html"/></svg></td>
+        <td id="leaf-spot" data-label="Comment on a spot"><svg role="img" aria-label="Yes"><use href="#i-spot"/></svg></td>
+        <td id="leaf-pick" data-label="Pick recorded"><svg role="img" aria-label="Yes"><use href="#i-pick"/></svg></td>
+        <td id="leaf-reach" data-label="Reaches the agent"><svg role="img" aria-label="Yes"><use href="#i-reach"/></svg></td>
+        <td id="leaf-rewrite" data-label="Kept in a rewrite"><svg role="img" aria-label="Yes"><use href="#i-kept"/></svg></td>
+        <td id="leaf-local" data-label="Local, no account"><svg role="img" aria-label="Yes"><use href="#i-local"/></svg></td></tr>
+      <tr id="row-artideck"><th scope="row"><a href="https://artideck.dev">Artideck</a></th>
+        <td id="artideck-html" data-label="Free-form HTML"><svg role="img" aria-label="Yes"><use href="#i-html"/></svg><span>in its HTML format</span></td>
+        <td id="artideck-spot" data-label="Comment on a spot"><svg role="img" aria-label="Yes"><use href="#i-spot"/></svg></td>
+        <td id="artideck-pick" data-label="Pick recorded"><svg role="img" aria-label="Yes"><use href="#i-pick"/></svg></td>
+        <td id="artideck-reach" data-label="Reaches the agent"><svg role="img" aria-label="Yes"><use href="#i-reach"/></svg><span>Claude Code, Codex, Antigravity</span></td>
+        <td id="artideck-rewrite" data-label="Kept in a rewrite" class="differs"><svg role="img" aria-label="Partly"><use href="#i-values"/></svg><span>control values on an HTML page</span></td>
+        <td id="artideck-local" data-label="Local, no account"><svg role="img" aria-label="Yes"><use href="#i-local"/></svg></td></tr>
+      <tr id="row-open-artifacts"><th scope="row"><a href="https://open-artifacts.ai">Open Artifacts</a></th>
+        <td id="open-artifacts-html" data-label="Free-form HTML"><svg role="img" aria-label="Yes"><use href="#i-html"/></svg><span>in two of its types</span></td>
+        <td id="open-artifacts-spot" data-label="Comment on a spot"><svg role="img" aria-label="Yes"><use href="#i-spot"/></svg></td>
+        <td id="open-artifacts-pick" data-label="Pick recorded" class="differs"><svg role="img" aria-label="Partly"><use href="#i-store"/></svg><span>in a Page’s own database</span></td>
+        <td id="open-artifacts-reach" data-label="Reaches the agent"><svg role="img" aria-label="Yes"><use href="#i-reach"/></svg><span>in supported harnesses</span></td>
+        <td id="open-artifacts-rewrite" data-label="Kept in a rewrite" class="differs"><svg role="img" aria-label="Partly"><use href="#i-follow"/></svg><span>comments, in Docs and Whiteboard</span></td>
+        <td id="open-artifacts-local" data-label="Local, no account"><svg role="img" aria-label="Yes"><use href="#i-local"/></svg></td></tr>
+      <tr id="row-impeccable-loop"><th scope="row"><a href="https://app.impeccable.style/docs/loop">Impeccable Loop</a></th>
+        <td id="impeccable-loop-html" data-label="Free-form HTML"><svg role="img" aria-label="Yes"><use href="#i-html"/></svg><span>in its live artifact card</span></td>
+        <td id="impeccable-loop-spot" data-label="Comment on a spot"><svg role="img" aria-label="Yes"><use href="#i-spot"/></svg></td>
+        <td id="impeccable-loop-pick" data-label="Pick recorded"><svg role="img" aria-label="Yes"><use href="#i-pick"/></svg></td>
+        <td id="impeccable-loop-reach" data-label="Reaches the agent"><svg role="img" aria-label="Yes"><use href="#i-reach"/></svg></td>
+        <td id="impeccable-loop-rewrite" data-label="Kept in a rewrite" class="unknown"><svg aria-hidden="true"><use href="#i-unknown"/></svg><span>not stated</span></td>
+        <td id="impeccable-loop-local" data-label="Local, no account" class="differs"><svg role="img" aria-label="No"><use href="#i-paid"/></svg><span>paid plan</span></td></tr>
+      <tr id="row-tastelab"><th scope="row"><a href="https://github.com/PostHog/tastelab">TasteLab</a></th>
+        <td id="tastelab-html" data-label="Free-form HTML"><svg role="img" aria-label="Yes"><use href="#i-html"/></svg></td>
+        <td id="tastelab-spot" data-label="Comment on a spot" class="differs"><svg role="img" aria-label="No"><use href="#i-whole"/></svg><span>a note per sketch</span></td>
+        <td id="tastelab-pick" data-label="Pick recorded"><svg role="img" aria-label="Yes"><use href="#i-pick"/></svg></td>
+        <td id="tastelab-reach" data-label="Reaches the agent"><svg role="img" aria-label="Yes"><use href="#i-reach"/></svg><span>while its call waits</span></td>
+        <td id="tastelab-rewrite" data-label="Kept in a rewrite" class="differs"><svg role="img" aria-label="No"><use href="#i-new"/></svg><span>each round is new</span></td>
+        <td id="tastelab-local" data-label="Local, no account"><svg role="img" aria-label="Yes"><use href="#i-local"/></svg></td></tr>
+      <tr id="row-visual-plans"><th scope="row"><a href="https://github.com/BuilderIO/skills/blob/main/skills/visual-plan/SKILL.md">Builder.io visual plans</a></th>
+        <td id="visual-plans-html" data-label="Free-form HTML" class="differs"><svg role="img" aria-label="Partly"><use href="#i-blocks"/></svg><span>structured blocks, prototypes</span></td>
+        <td id="visual-plans-spot" data-label="Comment on a spot"><svg role="img" aria-label="Yes"><use href="#i-spot"/></svg></td>
+        <td id="visual-plans-pick" data-label="Pick recorded"><svg role="img" aria-label="Yes"><use href="#i-pick"/></svg></td>
+        <td id="visual-plans-reach" data-label="Reaches the agent" class="differs"><svg role="img" aria-label="No"><use href="#i-fetch"/></svg><span>the agent fetches it</span></td>
+        <td id="visual-plans-rewrite" data-label="Kept in a rewrite" class="differs"><svg role="img" aria-label="Partly"><use href="#i-detached"/></svg><span>flagged if its quote is gone</span></td>
+        <td id="visual-plans-local" data-label="Local, no account" class="differs"><svg role="img" aria-label="Partly"><use href="#i-either"/></svg><span>in local mode; hosted by default</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="apps">
+  <h2>The agent app’s own interface</h2>
+  <article id="herdr" class="card-project wide">
+    <h3><a href="https://herdr.dev/gallery">herdr</a></h3>
+    <figure id="fig-herdr">
+      <div class="shots">
+        <a href="/page/herdr-darkroom.webp"><img id="herdr-darkroom" src="/page/herdr-darkroom.webp" width="960" height="600" alt="A herdr window styled as a photographic darkroom, with prints hanging on a line above two agent terminals."></a>
+        <a href="/page/herdr-command.webp"><img id="herdr-command" src="/page/herdr-command.webp" width="960" height="600" alt="The same two agent terminals in a herdr window styled as an orange and black command centre."></a>
+        <a href="/page/herdr-office.webp"><img id="herdr-office" src="/page/herdr-office.webp" width="960" height="600" alt="A herdr window drawn as an office seen from above, with characters at desks."></a>
+      </div>
+      <figcaption>Three shared layouts. The first two hold the same terminals.</figcaption>
+    </figure>
+    <div>
+      <p>A terminal app for agents whose whole window is files: layouts in JSON, and panels called mods in JavaScript. The window reloads on save, and a broken edit keeps the last good version, as in Leaf. The site counts 899 shared layouts and 1,826 mods.</p>
+      <p class="meta">Created Oct 2026 · 4,239 stars · Apache-2.0</p>
+    </div>
+    <p class="links"><a href="https://github.com/herdrdev/herdr-app">Repository</a> <a href="https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md">Mod guide</a></p>
+  </article>
+  <div class="cards triple">
+    <article id="t3-code" class="card-project">
+      <h3><a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/custom-frontends.md">T3 Code custom frontends</a></h3>
+      <figure id="fig-t3-code"><a href="/page/t3-thread.jpg"><img src="/page/t3-thread.jpg" width="1280" height="640" alt="A conversation open in a window over a dimmed canvas in the Fleet Canvas frontend. The agent offers three ways to redesign the frontend and asks where to start."></a>
+      <figcaption>The agent proposes changes to an example frontend.</figcaption></figure>
+      <div>
+        <p>The desktop app loads the user’s own web app in place of its web interface.</p>
+        <p class="meta">Stable since Dec 2026 · 104,828 stars for T3 Code · MIT</p>
+      </div>
+      <p class="links"><a href="https://x.com/thelaggingway/status/2132206464165101916">Example walkthrough</a> <a href="https://github.com/thelaggingway/t3code/tree/custom-frontend">Its code</a></p>
+    </article>
+    <article id="claude-code-mods" class="card-project">
+      <h3><a href="https://code.claude.com/docs/en/plugins/mods/gallery">Claude Code mods</a></h3>
+      <figure id="fig-claude-code-mods"><a href="/page/claude-code-mods.webp"><img src="/page/claude-code-mods.webp" width="1100" height="550" alt="A Claude Code conversation with its parts labelled UserMessage, AssistantMessage, ToolUse, Heading and Text."></a>
+      <figcaption>Message parts a mod can restyle.</figcaption></figure>
+      <div>
+        <p>The user describes a mod and Claude writes it, from a fixed set of elements plus a region the mod draws itself. It loads only in the session that made it until the user installs a copy.</p>
+        <p class="meta">In the terminal and desktop app since about Oct 2026</p>
+      </div>
+      <p class="links"><a href="https://code.claude.com/docs/en/plugins/mods/overview">Overview</a> <a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods">Sample mods</a></p>
+    </article>
+    <article id="paseo" class="card-project">
+      <h3><a href="https://paseo.sh/plugins">Paseo plugins</a></h3>
+      <figure id="fig-paseo"><a href="/page/paseo.webp"><img src="/page/paseo.webp" width="1110" height="555" alt="Paseo’s plugin directory, with four featured plugins: Bots, Slash Commands, Graph and Tables, and Review Inbox."></a>
+      <figcaption>The directory lists 1,015 plugins.</figcaption></figure>
+      <div>
+        <p>Plugins for Paseo’s desktop, web and phone apps. One can show agent-written HTML in a sandboxed frame, and the plugin handles any input there.</p>
+        <p class="meta">Plugin SDK since Aug 2026 · 28,401 stars for Paseo</p>
+      </div>
+      <p class="links"><a href="https://github.com/getpaseo/paseo/blob/main/public-docs/plugins/reference.md">Docs</a> <a href="https://github.com/getpaseo/paseo">Repository</a></p>
+    </article>
+  </div>
+
+  <h3 id="apps-compared-heading">How much of the app the agent can change</h3>
+  <p class="how">The changeable parts are blue. All four can also control agents: a T3 frontend can start threads, answer approval requests and interrupt runs. A Leaf page cannot.</p>
+  <div id="apps-compared" class="reach">
+    <article id="reach-t3-code">
+      <h4><a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/custom-frontends.md">T3 Code</a></h4>
+      <svg id="fig-reach-t3-code" class="lf-drawing" viewBox="0 0 200 124" role="img" aria-label="The whole window is blue.">
+        <rect class="b-agent" x="1" y="1" width="198" height="122" rx="5"/><circle class="b-agent" cx="38" cy="36" r="20"/><rect class="b-agent" x="72" y="16" width="116" height="40" rx="4"/><path class="s-agent" d="M16 104l26-24 22 14 30-22 28 18 22-14 42 20"/>
+      </svg>
+      <p class="what">The whole web interface</p>
+      <div><p>Any web technology</p><p class="updates"><b>App updates:</b> must stay compatible; usually a fork, rebased after each release</p></div>
+    </article>
+    <article id="reach-herdr">
+      <h4><a href="https://herdr.dev/gallery">herdr</a></h4>
+      <svg id="fig-reach-herdr" class="lf-drawing" viewBox="0 0 200 124" role="img" aria-label="Everything around two terminals is blue.">
+        <rect class="b-agent" x="1" y="1" width="198" height="122" rx="5"/><rect class="b-agent" x="10" y="9" width="84" height="22" rx="3"/><circle class="b-agent" cx="114" cy="20" r="10"/><circle class="b-agent" cx="142" cy="20" r="10"/><rect class="b-agent" x="160" y="9" width="30" height="22" rx="3"/>
+        <rect class="pg" x="10" y="40" width="86" height="74" rx="3"/><rect class="pg" x="104" y="40" width="86" height="74" rx="3"/>
+        <rect class="f-line" x="18" y="50" width="54" height="5" rx="2.5"/><rect class="f-line" x="18" y="61" width="66" height="5" rx="2.5"/><rect class="f-line" x="18" y="72" width="40" height="5" rx="2.5"/><rect class="f-line" x="112" y="50" width="66" height="5" rx="2.5"/><rect class="f-line" x="112" y="61" width="44" height="5" rx="2.5"/><rect class="f-line" x="112" y="72" width="58" height="5" rx="2.5"/>
+      </svg>
+      <p class="what">The whole window</p>
+      <div><p>JSON and JavaScript, no HTML</p><p class="updates"><b>App updates:</b> the user’s copies stay; shipped ones update</p></div>
+    </article>
+    <article id="reach-claude-code">
+      <h4><a href="https://code.claude.com/docs/en/plugins/mods/gallery">Claude Code</a></h4>
+      <svg id="fig-reach-claude-code" class="lf-drawing" viewBox="0 0 200 124" role="img" aria-label="A side pane, one message row and a band above the prompt are blue.">
+        <rect class="pg" x="1" y="1" width="198" height="122" rx="5"/>
+        <rect class="f-line" x="12" y="14" width="88" height="5" rx="2.5"/><rect class="f-line" x="12" y="26" width="64" height="5" rx="2.5"/><rect class="b-agent" x="10" y="38" width="108" height="20" rx="4"/><rect class="f-line" x="12" y="66" width="76" height="5" rx="2.5"/>
+        <rect class="b-agent" x="128" y="10" width="62" height="64" rx="4"/><rect class="b-agent" x="136" y="20" width="46" height="10" rx="2"/><rect class="b-agent" x="136" y="54" width="22" height="12" rx="3"/>
+        <rect class="b-agent" x="10" y="80" width="180" height="12" rx="3"/><rect class="s-plain" x="10" y="98" width="180" height="16" rx="3"/>
+      </svg>
+      <p class="what">Panes, bands, message rows</p>
+      <div><p>JavaScript; the docs describe no HTML</p><p class="updates"><b>App updates:</b> uses Claude Code’s mods API</p></div>
+    </article>
+    <article id="reach-paseo">
+      <h4><a href="https://paseo.sh/plugins">Paseo</a></h4>
+      <svg id="fig-reach-paseo" class="lf-drawing" viewBox="0 0 200 124" role="img" aria-label="Two header buttons, a timeline item and a side panel are blue.">
+        <rect class="pg" x="1" y="1" width="198" height="122" rx="5"/><path class="s-plain" d="M1 20h198"/><rect class="f-line" x="10" y="8" width="50" height="5" rx="2.5"/><rect class="b-agent" x="154" y="5" width="16" height="11" rx="3"/><rect class="b-agent" x="174" y="5" width="16" height="11" rx="3"/>
+        <rect class="f-line" x="12" y="30" width="88" height="5" rx="2.5"/><rect class="f-line" x="12" y="41" width="60" height="5" rx="2.5"/><rect class="b-agent" x="10" y="53" width="108" height="30" rx="4"/><circle class="b-agent" cx="26" cy="68" r="8"/>
+        <rect class="b-agent" x="128" y="28" width="62" height="62" rx="4"/><rect class="s-plain" x="10" y="98" width="180" height="16" rx="3"/>
+      </svg>
+      <p class="what">Panels, buttons, timeline items, settings, themes</p>
+      <div><p>TypeScript and React, HTML in a frame</p><p class="updates"><b>App updates:</b> declares a Paseo version range</p></div>
+    </article>
+    <article id="reach-leaf" class="leaf">
+      <h4>Leaf package</h4>
+      <svg id="fig-reach-leaf" class="lf-drawing" viewBox="0 0 200 124" role="img" aria-label="On a Leaf page, two widgets and a comment card are blue, and the page’s text is plain.">
+        <rect class="pg" x="1" y="1" width="198" height="122" rx="5"/><rect class="f-line" x="12" y="12" width="70" height="6" rx="3"/><rect class="f-line" x="12" y="25" width="108" height="5" rx="2.5"/>
+        <rect class="b-agent" x="12" y="38" width="32" height="32" rx="3"/><rect class="b-agent" x="50" y="38" width="32" height="32" rx="3"/><rect class="b-agent" x="88" y="38" width="32" height="32" rx="3"/><rect class="f-line" x="12" y="79" width="96" height="5" rx="2.5"/>
+        <rect class="b-agent" x="12" y="92" width="108" height="20" rx="3"/><rect class="b-agent" x="134" y="38" width="54" height="36" rx="5"/>
+      </svg>
+      <p class="what">Leaf’s look and widgets</p>
+      <div><p>HTML, CSS and JavaScript</p><p class="updates"><b>App updates:</b> uses Leaf’s public package interface</p></div>
+    </article>
+  </div>
+  <p id="also">Also in this family: <a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/tui.md">Pi’s extensions</a> draw custom terminal components, and <a href="https://opencode.ai/docs/plugins">OpenCode Desktop’s plugins</a> add panels, through an export still named <code>gui-experimental</code>.</p>
+</section>
+
+<footer id="sources">Facts and star counts are from each project’s own site, docs and repository on 18 December 2026. Nothing was installed or run.</footer>
+</main>
+</body>
+</html>

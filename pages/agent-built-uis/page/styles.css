@@ -1,0 +1,152 @@
+/* Blue marks what an agent built and green marks the user's answer, in every drawing. */
+:root {
+  --agent-wash: color-mix(in oklab, var(--lf-accent) 24%, var(--lf-card));
+  --user-wash: color-mix(in oklab, var(--lf-ok) 26%, var(--lf-card));
+  --page-line: color-mix(in oklab, var(--lf-ink) 42%, var(--lf-paper));
+}
+
+main {
+  box-sizing: border-box;
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 5rem;
+}
+main h2 { font-size: 1.25rem; }
+#intro .lf-lede { max-inline-size: 46rem; margin-block: 0.25rem 0; }
+#pages, #apps { margin-block-start: 3.25rem; }
+#pages-compared-heading, #apps-compared-heading { margin-block: 2.5rem 0.25rem; font-size: 1.0625rem; }
+.icon-defs { position: absolute; }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Drawing marks */
+.pg { fill: var(--lf-card); stroke: var(--page-line); }
+.b-agent { fill: var(--agent-wash); stroke: var(--lf-accent); }
+.b-user { fill: var(--user-wash); stroke: var(--lf-ok); }
+.f-agent { fill: var(--lf-accent); }
+.f-user { fill: var(--lf-ok); }
+.f-plain { fill: var(--lf-muted); }
+.f-ink { fill: var(--lf-ink); }
+.f-line { fill: color-mix(in oklab, var(--lf-ink) 22%, var(--lf-card)); }
+.s-agent { fill: none; stroke: var(--lf-accent); stroke-width: 1.75; }
+.s-user { fill: none; stroke: var(--lf-ok); stroke-width: 1.75; }
+.s-user.thick { stroke-width: 2.5; }
+.s-plain { fill: none; stroke: var(--page-line); stroke-width: 1.25; }
+.s-ink { fill: none; stroke: var(--lf-ink); stroke-width: 2.5; stroke-linecap: round; }
+.s-paper { fill: none; stroke: var(--lf-paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dash { stroke-dasharray: 3 3; }
+main svg.lf-drawing .on-ink { fill: var(--lf-paper); font-weight: 600; }
+main svg.lf-drawing .picked { fill: var(--lf-ok-ink); font-weight: 600; }
+#fig-tastelab .lf-drawing { font-size: 12px; }
+
+/* The two kinds */
+#kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block-start: 1.25rem;
+}
+.kind {
+  --lf-block-frame: 1;
+  box-sizing: border-box;
+  padding: 1.1rem 1.35rem 1.2rem;
+  border: 1px solid var(--lf-border);
+  border-radius: 10px;
+  background: var(--lf-card);
+}
+.kind h2 { margin-block: 0 0.2rem; }
+.kind > p { margin-block: 0; }
+.kind .lf-drawing { max-inline-size: 30rem; margin: 1rem auto; }
+.names { display: flex; flex-wrap: wrap; gap: 0.35rem 1.15rem; font-weight: 600; }
+.key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: -0.5rem 0 0; color: var(--lf-muted); }
+.key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.key i { inline-size: 0.85rem; block-size: 0.85rem; border-radius: 3px; border: 1px solid; }
+.k-agent { background: var(--agent-wash); border-color: var(--lf-accent) !important; }
+.k-user { background: var(--lf-ok); border-color: var(--lf-ok) !important; }
+
+/* Projects */
+.cards { display: grid; gap: 1.75rem 1.75rem; margin-block-start: 1rem; }
+.cards.pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.cards.triple { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-block-start: 2rem; }
+.cards .card-project { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.5rem; }
+.card-project > * { margin-block: 0; min-inline-size: 0; }
+.card-project h3 { font-size: 1.125rem; }
+.card-project h3 .by { color: var(--lf-muted); font-size: 0.8125rem; font-weight: 400; }
+.card-project p { margin-block: 0; }
+.card-project figure { margin-inline: 0; }
+.card-project figure > a, .shots > a { display: block; }
+.card-project img {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--lf-border);
+  border-radius: 8px;
+}
+.pair img { aspect-ratio: 840 / 458; object-fit: contain; }
+.on-light img { background: #f8f8f8; }
+.triple img { aspect-ratio: 2; object-fit: cover; object-position: top; }
+.drawn .lf-drawing { box-sizing: border-box; border: 1px dashed var(--page-line); border-radius: 8px; background: var(--lf-paper); }
+.card-project figcaption { margin-block-start: 0.35rem; color: var(--lf-muted); font-size: 0.8125rem; }
+.meta { color: var(--lf-muted); font-size: 0.8125rem; }
+.card-project .meta { margin-block-start: 0.3rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
+.card-project.wide { display: grid; gap: 0.6rem; margin-block-start: 1rem; }
+.card-project.wide > div { max-inline-size: 50rem; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+
+/* Pages compared */
+.how { margin-block: 0 0.75rem; color: var(--lf-muted); }
+.matrix { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
+.matrix thead th:first-child { inline-size: 17%; }
+.matrix thead th { vertical-align: bottom; text-align: center; text-wrap: balance; padding: 0.4rem 0.5rem; }
+.matrix tbody th { text-align: start; vertical-align: middle; padding: 0.6rem 0.5rem; }
+.matrix td { text-align: center; vertical-align: middle; padding: 0.55rem 0.4rem; border-inline-start: 1px solid var(--lf-rule); }
+.matrix td svg { display: block; inline-size: 4.75rem; aspect-ratio: 72 / 44; margin-inline: auto; }
+.matrix td span { display: block; margin-block-start: 0.2rem; font-size: 0.8125rem; line-height: 1.25; text-wrap: balance; }
+.matrix .differs { background: light-dark(#e7e9ed, #2a2d33); }
+.matrix .unknown { color: var(--lf-muted); }
+.reach .leaf { background: var(--lf-card); }
+
+/* Apps compared */
+.reach { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 0.75rem; margin-block-start: 0.75rem; }
+.reach article { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; row-gap: 0.4rem; padding: 0.75rem; border-radius: 8px; }
+.reach article > * { margin-block: 0; }
+.reach h4 { font-size: 0.9375rem; }
+.reach .leaf { outline: 1px solid var(--lf-border); }
+.reach .what { font-weight: 600; text-wrap: balance; }
+.reach div { font-size: 0.8125rem; line-height: 1.4; }
+.reach div p { margin-block: 0; }
+.reach .updates { margin-block-start: 0.35rem; }
+.reach .updates b { color: var(--lf-muted); font-weight: 400; }
+
+#also { max-inline-size: 50rem; margin-block-start: 1.5rem; }
+#sources { margin-block-start: 2.5rem; padding-block-start: 0.75rem; border-block-start: 1px solid var(--lf-rule); color: var(--lf-muted); font-size: 0.8125rem; }
+
+/* A narrow panel scales its drawing down, so the labels are set larger in the drawing's units. */
+@media (width < 72rem) {
+  .kind .lf-drawing { font-size: 13.5px; }
+}
+@media (width < 60rem) {
+  #kinds { grid-template-columns: minmax(0, 1fr); }
+  .reach { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .reach article { grid-row: auto; grid-template: "name name" auto "draw what" auto "draw facts" 1fr / minmax(0, 11rem) minmax(0, 1fr); column-gap: 1rem; padding-inline: 0; }
+  .reach .leaf { padding-inline: 0.75rem; }
+  .reach h4 { grid-area: name; }
+  .reach svg { grid-area: draw; }
+  .reach .what { grid-area: what; }
+  .reach div { grid-area: facts; }
+}
+@media (width < 48rem) {
+  .kind { padding-inline: 1rem; }
+  .kind .lf-drawing { font-size: 15px; }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots > :first-child { grid-column: 1 / -1; }
+  .matrix, .matrix tbody { display: block; }
+  .matrix thead { display: none; }
+  .matrix tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; padding-block: 0.6rem; border-block-start: 1px solid var(--lf-rule); }
+  .matrix tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
+  .matrix td { border: 0; border-radius: 6px; padding: 0.35rem 0.25rem; }
+  .matrix td::before { content: attr(data-label); display: block; margin-block-end: 0.25rem; color: var(--lf-muted); font-size: 0.6875rem; line-height: 1.2; }
+  .matrix td span { font-size: 0.75rem; }
+  .reach article { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
+}

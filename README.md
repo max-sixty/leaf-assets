@@ -11,3 +11,6 @@ images under `examples/` are generated and published by Leaf's
 `examples/media/` holds the images the example pages show, which
 `leaf-dev publish-media` adds, and `evals/` what a guidance case hands its child.
 Do not edit them by hand.
+
+`pages/` holds Leaf pages kept as records, which nothing in Leaf's tree reads. Each
+directory holds one page's own files, and its README says how to serve it again.
