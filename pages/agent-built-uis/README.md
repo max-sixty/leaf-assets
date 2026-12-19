@@ -8,5 +8,5 @@ To serve it again, copy this directory into Leaf's pages directory and start it:
 ```sh
 cp -R pages/agent-built-uis ~/.local/state/leaf/pages/agent-built-uis
 leaf page init --package ui ~/.local/state/leaf/pages/agent-built-uis
-leaf server start ~/.local/state/leaf/pages/agent-built-uis --lifetime persistent
+leaf server start ~/.local/state/leaf/pages/agent-built-uis
 ```
