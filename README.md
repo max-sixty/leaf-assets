@@ -14,3 +14,6 @@ Do not edit them by hand.
 
 `pages/` holds Leaf pages kept as records, which nothing in Leaf's tree reads. Each
 directory holds one page's own files, and its README says how to serve it again.
+
+`issues/` holds images that Leaf's GitHub issues show, a directory per issue, which
+nothing in Leaf's tree reads.
