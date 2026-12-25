@@ -10,6 +10,9 @@ images under `examples/` are generated and published by Leaf's
 `wt refresh-previews` command, and those under `demo/` by `leaf-dev record-demo`;
 `examples/media/` holds the images the example pages show, which
 `leaf-dev publish-media` adds, and `evals/` what a guidance case hands its child.
+`examples/<page>.page/` holds the typefaces and engravings an example page adds to its
+own files, each typeface beside its licence, and `examples/data/` the larger data
+examples show.
 Do not edit them by hand.
 
 `pages/` holds Leaf pages kept as records, which nothing in Leaf's tree reads. Each
